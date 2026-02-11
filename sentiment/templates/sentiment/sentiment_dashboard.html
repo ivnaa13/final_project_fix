@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+  
+  <h2 class="text-center mb-4">📊 Sentiment Analysis Dashboard</h2>
+  <div class="mb-3">
+    <a href="/sentiment/reanalyze/" class="btn btn-warning">🔁 Reanalyze Sentiment via VADER</a>
+  </div>  
+  <!-- ✅ Dropdown Select Course -->
+  <form method="get" class="mb-4">
+    <div class="row g-2 align-items-center">
+      <div class="col-auto">
+        <label for="courseSelect" class="col-form-label">Select Course:</label>
+      </div>
+      <div class="col-auto">
+        <select class="form-select" id="courseSelect" onchange="handleCourseChange()">
+          <option value="">All Courses</option>
+          {% for course in course_names %}
+            <option value="{{ course }}" {% if course == selected_course %}selected{% endif %}>{{ course }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+  </form>
+
+
+  <div class="row">
+    <div class="col-md-6">
+      <canvas id="barChart"></canvas>
+    </div>
+    <div class="col-md-6">
+      <canvas id="pieChart"></canvas>
+    </div>
+  </div>
+
+  <!-- 📌 Group Insight Section -->
+  <h4 class="mt-5">📌 Group Insights Per Course</h4>
+  <table class="table table-bordered table-striped mt-3">
+    <thead class="table-dark">
+      <tr>
+        <th>Group</th>
+        <th>Course</th>
+        <th>👍 Positive</th>
+        <th>😐 Neutral</th>
+        <th>👎 Negative</th>
+        <th>💡 Recommendation</th>
+        <th>🧠 Reason</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for i in insights %}
+      <tr>
+        <td>{{ i.group }}</td>
+        <td>{{ i.course }}</td>
+        <td>{{ i.positive }}</td>
+        <td>{{ i.neutral }}</td>
+        <td>{{ i.negative }}</td>
+        <td>{{ i.recommendation }}</td>
+        <td>{{ i.reason }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const barData = {
+    labels: {{ course_names|safe }},
+    datasets: [
+      {
+        label: 'Positive',
+        data: {{ positive_counts|safe }},
+        backgroundColor: 'rgba(75, 192, 192, 0.7)'
+      },
+      {
+        label: 'Neutral',
+        data: {{ neutral_counts|safe }},
+        backgroundColor: 'rgba(201, 203, 207, 0.7)'
+      },
+      {
+        label: 'Negative',
+        data: {{ negative_counts|safe }},
+        backgroundColor: 'rgba(255, 99, 132, 0.7)'
+      }
+    ]
+  };
+
+  const barConfig = {
+    type: 'bar',
+    data: barData,
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'top' },
+        title: { display: true, text: 'Sentiment Distribution per Course' }
+      }
+    }
+  };
+
+  const pieData = {
+    labels: {{ pie_labels|safe }},
+    datasets: [{
+      label: 'Sentiment',
+      data: {{ pie_values|safe }},
+      backgroundColor: ['rgba(75, 192, 192, 0.7)', 'rgba(201, 203, 207, 0.7)', 'rgba(255, 99, 132, 0.7)']
+    }]
+  };
+
+  const pieConfig = {
+    type: 'pie',
+    data: pieData,
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'bottom' },
+        title: { display: true, text: 'Sentiment Distribution: Operating Systems' }
+      }
+    }
+  };
+
+  new Chart(document.getElementById('barChart'), barConfig);
+  new Chart(document.getElementById('pieChart'), pieConfig);
+  
+</script>
+<script>
+    function handleCourseChange() {
+      const selected = document.getElementById("courseSelect").value;
+      const encoded = encodeURIComponent(selected);
+      if (selected === "") {
+        window.location.href = "/sentiment/dashboard/";
+      } else {
+        window.location.href = "/sentiment/dashboard/" + encoded + "/";
+      }
+    }
+  </script>
+{% endblock %}

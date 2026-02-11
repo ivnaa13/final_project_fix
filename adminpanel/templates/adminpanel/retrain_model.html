@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+  <div class="card shadow-sm border-0">
+    <div class="card-body">
+      <h3 class="card-title mb-4">🔄 Retrain Model</h3>
+
+      {% if result %}
+        <div class="alert alert-info">{{ result }}</div>
+      {% endif %}
+
+      <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div class="mb-3">
+          <label for="model_type" class="form-label">Select Model to Retrain</label>
+          <select name="model_type" id="model_type" class="form-select" required>
+            {% for option in model_options %}
+              <option value="{{ option }}">{{ option }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-check form-switch mb-3">
+          <input type="checkbox" name="use_csv" id="use_csv" class="form-check-input">
+          <label for="use_csv" class="form-check-label">Use custom CSV file</label>
+        </div>
+
+        <div class="mb-3">
+          <label for="dataset" class="form-label">Upload CSV (optional)</label>
+          <input type="file" name="dataset" id="dataset" class="form-control">
+        </div>
+
+        <button type="submit" class="btn btn-primary">Retrain Model</button>
+      </form>
+    </div>
+  </div>
+
+  {% if retrain_accuracy %}
+  <div class="card mt-4 shadow-sm border-0">
+    <div class="card-body">
+      <h5 class="card-title">🎯 Model Evaluation</h5>
+      <p><strong>Accuracy:</strong> 
+        <span class="badge bg-success">{{ retrain_accuracy|floatformat:2 }}</span>
+      </p>
+
+      <h6 class="mt-4">📊 Classification Report</h6>
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm mt-3">
+          <thead class="table-light">
+            <tr>
+              <th>Label</th>
+              <th>Precision</th>
+              <th>Recall</th>
+              <th>F1-Score</th>
+              <th>Support</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for label, metrics in retrain_report.items %}
+              {% if label != 'accuracy' and label != 'macro avg' and label != 'weighted avg' %}
+                <tr>
+                  <td>{{ label }}</td>
+                  <td>{{ metrics.precision|floatformat:2 }}</td>
+                  <td>{{ metrics.recall|floatformat:2 }}</td>
+                  <td>{{ metrics.f1_score|floatformat:2 }}</td>
+                  <td>{{ metrics.support }}</td>
+                </tr>
+              {% endif %}
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

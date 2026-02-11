@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 style="margin-bottom: 1.5rem; font-weight: 600;">List of Machine Learning Models</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Creator</th>
+      <th>Use Case</th>
+      <th>Type</th>
+      <th>Date</th>
+      <th>Dataset</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for model in models %}
+    <tr>
+      <td>{{ model.name }}</td>
+      <td>{{ model.creator }}</td>
+      <td>{{ model.use_case }}</td>
+      <td>{{ model.model_type }}</td>
+      <td>{{ model.date_created }}</td>
+      <td>{{ model.dataset_name }}</td>
+      <td>
+        {% if model.name == "VADER Sentiment Classifier" %}
+        <a href="{% url 'test_model_vader' %}" style="color:#3b82f6; font-weight:500;">Test</a>
+      {% elif model.name == "XGBoost Classifier v1" %}
+        <a href="{% url 'test_model' model.id %}" style="color:#3b82f6; font-weight:500;">Test</a>
+      {% elif model.name == "Random Forest" %}
+        <a href="{% url 'test_model' model.id %}" style="color:#3b82f6; font-weight:500;">Test</a>
+      {% elif model.name == "Logistic Regression" %}
+        <a href="{% url 'test_model' model.id %}" style="color:#3b82f6; font-weight:500;">Test</a>
+      {% elif model.name == "Support Vector Machine" %}
+        <a href="{% url 'test_model2' %}" style="color:#3b82f6; font-weight:500;">Test</a>
+      {% elif model.name == "Agglomerative Classifier v1" %}
+        <a href="{% url 'test_model21' %}" style="color:#3b82f6; font-weight:500;">Test</a>
+      {% else %}
+        <a href="{% url 'test_model' model.id %}" style="color:#3b82f6; font-weight:500;">Test</a>
+      {% endif %}    
+          
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="7">No ML models found.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

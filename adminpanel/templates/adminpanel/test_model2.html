@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load custom_filters %}
+{% block content %}
+<div style="max-width: 600px; margin: auto;">
+  <h2 style="text-align:center; font-weight:600; margin-bottom:0.5rem;">{{ model_info.name }}</h2>
+  <p style="text-align:center; margin-bottom:2rem; color:#4b5563; font-style:italic;">
+    Function: {{ model_info.use_case }}
+  </p>
+
+  <form method="post" style="margin-top:20px; background:white; padding:2rem; border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+    {% csrf_token %}
+    {% for field in features %}
+      <label style="font-weight: bold; display:block; margin-bottom: 0.5rem;">
+        {{ model_info.input_labels|get_item:field|default:field|capfirst }}
+      </label>
+      {% if field == "gender" %}
+        <select name="gender" style="width:100%; padding:8px; margin-bottom:20px; border:1px solid #ccc; border-radius:6px;">
+          <option value="1">Male</option>
+          <option value="0">Female</option>
+        </select>
+      {% else %}
+        <input type="number" step="any" name="{{ field }}" required
+          style="width:100%; padding:10px; margin-bottom:20px; border:1px solid #ccc; border-radius:6px;">
+      {% endif %}
+    {% endfor %}
+    <button type="submit"
+      style="width:100%; padding:12px; background-color:#3b82f6; color:white; border:none; font-weight:600; border-radius:6px;">
+      Submit
+    </button>
+  </form>
+
+  {% if cluster_id is not None %}
+    <div style="margin-top: 2.5rem; background:#f9fafb; padding:1.5rem; border-radius:8px; text-align:center; box-shadow:0 1px 4px rgba(0,0,0,0.05);">
+      <h3 style="margin-bottom:1rem;">Result:</h3>
+      <p style="margin-bottom:0.75rem;"><strong>Cluster ID:</strong> {{ cluster_id }}</p>
+      <p style="margin-bottom:0.75rem;"><strong>Character:</strong> {{ cluster_name }}</p>
+      {% if recommendation %}
+        <p style="margin-top:1rem; font-size:1.05rem; color:#374151;">
+          <strong>Reccomendation:</strong> {{ recommendation }}
+        </p>
+      {% endif %}
+      {% if explanation %}
+        <p style="margin-top:1rem; font-size:1rem; color:#4b5563;">
+          <strong>Reasoning:</strong> {{ explanation }}
+        </p>
+      {% endif %}
+    </div>
+  {% elif result %}
+    <div style="margin-top: 2.5rem; padding:1rem; background-color: #fee2e2; border-radius:8px; text-align:center; color:#b91c1c;">
+      <strong>Error:</strong> {{ result }}
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

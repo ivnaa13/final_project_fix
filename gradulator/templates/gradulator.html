@@ -1,0 +1,769 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <style>
+    /* Import Google Fonts */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+    /* CSS Variables for consistent theming */
+    :root {
+      --primary-gradient: linear-gradient(135deg,rgb(24, 32, 67) 0%,rgb(24, 32, 67) 100%);
+      --success-gradient: linear-gradient(135deg,rgb(24, 32, 67) 0%,rgb(24, 32, 67) 100%);
+      --warning-gradient: linear-gradient(135deg,rgb(24, 32, 67) 0%,rgb(24, 32, 67) 100%);
+      --info-gradient: linear-gradient(135deg,rgb(18, 29, 38) 0%,rgb(22, 27, 52) 100%);
+      --dark-gradient: linear-gradient(135deg,rgb(21, 31, 56) 0%,rgb(31, 40, 46) 100%);
+      
+      /* Color scheme for probability levels */
+      --color-high-success: #10b981;
+      --color-medium-success: #f59e0b;
+      --color-low-success: #ef4444;
+      --color-risk: #94a3b8;
+      
+      --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      --hover-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+      --border-radius: 20px;
+      --animation-speed: 0.3s;
+    }
+
+    /* Global Styles */
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Animated Header */
+    .main-header {
+      text-align: center;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .main-header h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      background: var(--primary-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .main-header p {
+      font-size: 1.2rem;
+      color: #64748b;
+      font-weight: 400;
+      animation: fadeInUp 1s ease-out 0.2s both;
+    }
+
+    /* Card Styles */
+    .modern-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-radius: var(--border-radius);
+      box-shadow: var(--card-shadow);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all var(--animation-speed) ease;
+      overflow: hidden;
+      margin-bottom: 30px;
+    }
+
+    .modern-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--hover-shadow);
+    }
+
+    .card-header-gradient {
+      background: var(--primary-gradient);
+      color: white;
+      padding: 25px 30px;
+      border: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-header-gradient::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .card-header-gradient:hover::before {
+      left: 100%;
+    }
+
+    .card-header-gradient h4 {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-body-modern {
+      padding: 30px;
+    }
+
+    /* Form Styles */
+    .form-group-modern {
+      margin-bottom: 25px;
+      position: relative;
+    }
+
+    .form-label-modern {
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+    }
+
+    .form-control-modern {
+      width: 100%;
+      padding: 15px 20px;
+      border: 2px solid #e5e7eb;
+      border-radius: 15px;
+      font-size: 1rem;
+      transition: all var(--animation-speed) ease;
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .form-control-modern:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .btn-modern {
+      background: var(--success-gradient);
+      border: none;
+      padding: 15px 40px;
+      border-radius: 50px;
+      color: white;
+      font-weight: 600;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all var(--animation-speed) ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-modern:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(17, 153, 142, 0.4);
+    }
+
+    .btn-modern:active {
+      transform: translateY(-1px);
+    }
+
+    /* Result Section */
+    .result-card {
+      border-radius: var(--border-radius);
+      padding: 30px;
+      margin: 30px 0;
+      animation: slideInUp 0.6s ease-out;
+      transition: background 0.5s ease;
+    }
+
+    .result-card.high-success-bg {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: white;
+    }
+
+    .result-card.medium-success-bg {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: white;
+    }
+
+    .result-card.low-success-bg {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      color: white;
+    }
+
+    .probability-display {
+      font-size: 3rem;
+      font-weight: 700;
+      text-align: center;
+      margin: 20px 0;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .recommendations-list {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+
+    .recommendations-list li {
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .recommendations-list li:last-child {
+      border-bottom: none;
+    }
+
+    /* Table Styles */
+    .table-container {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+    }
+
+    .table-header {
+      background: var(--info-gradient);
+      color: white;
+      padding: 25px 30px;
+    }
+
+    .table-modern {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    .table-modern th {
+      background: var(--dark-gradient);
+      color: white;
+      padding: 20px 15px;
+      font-weight: 600;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .table-modern td {
+      padding: 15px;
+      text-align: center;
+      border-bottom: 1px solid #f1f5f9;
+      transition: all var(--animation-speed) ease;
+    }
+
+    .table-modern tbody tr {
+      background: rgba(255, 255, 255, 0.8);
+      transition: all var(--animation-speed) ease;
+    }
+
+    .table-modern tbody tr:hover {
+      background: rgba(102, 126, 234, 0.05);
+      transform: scale(1.01);
+    }
+
+    .latest-prediction {
+      background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%) !important;
+      border-left: 5px solid #28a745;
+      animation: highlightPulse 2s ease-in-out infinite;
+    }
+
+    /* Probability Badges */
+    .probability-badge {
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-weight: 600;
+      color: white;
+      display: inline-block;
+      min-width: 80px;
+    }
+
+    .high-success {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+    }
+
+    .medium-success {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+    }
+
+    .low-success {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+    }
+
+    /* Chart Container */
+    .chart-container {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 15px;
+      padding: 20px;
+      height: 350px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Chart Legend Custom */
+    .chart-legend-custom {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 10px;
+      width: 100%;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: white;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .legend-color {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      margin-right: 10px;
+    }
+
+    .legend-label {
+      flex: 1;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #374151;
+    }
+
+    .legend-percentage {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #1f2937;
+    }
+
+    /* Loading Animation */
+    .loading {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 1s ease-in-out infinite;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes highlightPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.4);
+      }
+      50% {
+        box-shadow: 0 0 0 10px rgba(40, 167, 69, 0);
+      }
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .main-header h1 {
+        font-size: 2.5rem;
+      }
+      
+      .form-row {
+        flex-direction: column;
+      }
+      
+      .probability-display {
+        font-size: 2rem;
+      }
+
+      .chart-container {
+        height: 400px;
+      }
+    }
+
+    /* Icon Animations */
+    .icon-bounce {
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+      }
+      40% {
+        transform: translateY(-10px);
+      }
+      60% {
+        transform: translateY(-5px);
+      }
+    }
+  </style>
+
+  <div class="container">
+    <!-- Animated Header -->
+    <div class="main-header">
+      <h1>🎓 Gradulator Analytics Dashboard</h1>
+      <p>Prediksi cerdas kelulusan mahasiswa dengan teknologi machine learning</p>
+    </div>
+
+    <!-- Smart Prediction Form -->
+    <div class="modern-card">
+      <div class="card-header-gradient">
+        <h4><span class="icon-bounce">🧠</span> Smart Graduation Risk Prediction</h4>
+      </div>
+      <div class="card-body-modern">
+        <form id="predictionForm">
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="form-group-modern">
+                <label class="form-label-modern">
+                  🎓 GPA (Average Grade)
+                </label>
+                <input type="number" class="form-control-modern" id="avg_grade" name="avg_grade" 
+                       step="0.01" min="0" max="4.0" placeholder="e.g. 3.2" required>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-group-modern">
+                <label class="form-label-modern">
+                  📚 Study Hours / Semester
+                </label>
+                <input type="number" class="form-control-modern" id="study_hours" name="study_hours" 
+                       min="0" placeholder="e.g. 120" required>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-group-modern">
+                <label class="form-label-modern">
+                  📝 Feedback Count
+                </label>
+                <input type="number" class="form-control-modern" id="feedback_count" name="feedback_count" 
+                       min="0" placeholder="e.g. 6" required>
+              </div>
+            </div>
+          </div>
+          <div class="text-end mt-4">
+            <button type="submit" class="btn-modern" id="predictBtn">
+              <span class="btn-text">✨ Predict Now</span>
+              <div class="loading" style="display: none;"></div>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Prediction Result -->
+    <div id="predictionResult" style="display: none;">
+      <div class="result-card" id="resultCard">
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <h3 style="margin: 0 0 20px 0;">📊 Prediction Result</h3>
+            <div class="probability-display" id="probabilityResult">--</div>
+            <p style="text-align: center; font-size: 1.2rem; margin: 0;" id="statusLabel">Success Probability</p>
+            
+            <div class="recommendations-list">
+              <h5>💡 AI Recommendations:</h5>
+              <ul id="recommendationsList" style="list-style: none; padding: 0; margin: 10px 0 0 0;"></ul>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="chart-container">
+              <canvas id="chartSummary" style="max-height: 200px;"></canvas>
+              <div class="chart-legend-custom" id="chartLegendCustom"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- History Table -->
+    <div class="table-container">
+      <div class="table-header">
+        <h4 style="margin: 0;">📊 Graduation Risk Insights History</h4>
+      </div>
+      <div class="table-responsive">
+        <table class="table-modern" id="historyTable">
+          <thead>
+            <tr>
+              <th>🕐 Timestamp</th>
+              <th>🎓 GPA</th>
+              <th>📚 Study Hours</th>
+              <th>📝 Feedback</th>
+              <th>📈 Success Rate</th>
+              <th>💡 Recommendations</th>
+            </tr>
+          </thead>
+          <tbody id="historyTableBody">
+            {% for student in insights %}
+            <tr>
+              <td>{{ student.created_at }}</td>
+              <td>{{ student.avg_grade }}</td>
+              <td>{{ student.study_hours }}</td>
+              <td>{{ student.feedback_count }}</td>
+              <td>
+                <span class="probability-badge {% if student.probability >= 80 %}high-success{% elif student.probability >= 60 %}medium-success{% else %}low-success{% endif %}">
+                  {{ student.probability }}%
+                </span>
+              </td>
+              <td>{{ student.recommendations }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    let chartInstance = null;
+
+    // Function to get color and status based on probability
+    function getProbabilityDetails(probability) {
+      if (probability >= 80) {
+        return {
+          successColor: '#10b981',
+          riskColor: '#d1fae5',
+          cardClass: 'high-success-bg',
+          status: '✅ Excellent - High Success Rate',
+          statusEmoji: '🎉'
+        };
+      } else if (probability >= 60) {
+        return {
+          successColor: '#f59e0b',
+          riskColor: '#fef3c7',
+          cardClass: 'medium-success-bg',
+          status: '⚠️ Good - Moderate Success Rate',
+          statusEmoji: '💪'
+        };
+      } else {
+        return {
+          successColor: '#ef4444',
+          riskColor: '#fee2e2',
+          cardClass: 'low-success-bg',
+          status: '❌ Alert - Low Success Rate',
+          statusEmoji: '📚'
+        };
+      }
+    }
+
+    document.getElementById("predictionForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      
+      // Show loading state
+      const btn = document.getElementById("predictBtn");
+      const btnText = btn.querySelector('.btn-text');
+      const loading = btn.querySelector('.loading');
+      
+      btnText.style.display = 'none';
+      loading.style.display = 'inline-block';
+      btn.disabled = true;
+
+      const avgGrade = parseFloat(document.getElementById("avg_grade").value);
+      const studyHours = parseFloat(document.getElementById("study_hours").value);
+      const feedbackCount = parseInt(document.getElementById("feedback_count").value);
+
+      const data = { avg_grade: avgGrade, study_hours: studyHours, feedback_count: feedbackCount };
+
+      fetch("/gradulator/predict_form/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-CSRFToken": "{{ csrf_token }}"
+        },
+        body: JSON.stringify(data)
+      })
+      .then(response => response.json())
+      .then(result => {
+        if (result.success) {
+          const probability = result.probability;
+          const riskProbability = 100 - probability;
+          const details = getProbabilityDetails(probability);
+
+          // Update result card background
+          const resultCard = document.getElementById("resultCard");
+          resultCard.className = 'result-card ' + details.cardClass;
+
+          // Update prediction result
+          document.getElementById("probabilityResult").innerText = probability + '%';
+          document.getElementById("statusLabel").innerText = details.status;
+          document.getElementById("predictionResult").style.display = "block";
+
+          // Destroy existing chart if exists
+          if (chartInstance) {
+            chartInstance.destroy();
+          }
+
+          // Create new chart with color-coded segments
+          const ctx = document.getElementById('chartSummary').getContext('2d');
+          chartInstance = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+              labels: ['Success Probability', 'Risk Probability'],
+              datasets: [{
+                data: [probability, riskProbability],
+                backgroundColor: [
+                  details.successColor,
+                  details.riskColor
+                ],
+                borderColor: ['#ffffff', '#ffffff'],
+                borderWidth: 3,
+                cutout: '70%'
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: {
+                  display: false
+                },
+                tooltip: {
+                  enabled: true,
+                  callbacks: {
+                    label: function(context) {
+                      return context.label + ': ' + context.parsed + '%';
+                    }
+                  }
+                }
+              },
+              animation: {
+                animateScale: true,
+                animateRotate: true,
+                duration: 1500,
+                easing: 'easeInOutQuart'
+              }
+            }
+          });
+
+          // Create custom legend with percentages
+          const legendContainer = document.getElementById("chartLegendCustom");
+          legendContainer.innerHTML = `
+            <div class="legend-item">
+              <div style="display: flex; align-items: center;">
+                <div class="legend-color" style="background-color: ${details.successColor};"></div>
+                <span class="legend-label">Success Probability</span>
+              </div>
+              <span class="legend-percentage" style="color: ${details.successColor};">${probability}%</span>
+            </div>
+            <div class="legend-item">
+              <div style="display: flex; align-items: center;">
+                <div class="legend-color" style="background-color: ${details.riskColor};"></div>
+                <span class="legend-label">Risk Probability</span>
+              </div>
+              <span class="legend-percentage" style="color: #6b7280;">${riskProbability}%</span>
+            </div>
+          `;
+
+          // Update recommendations
+          const recList = document.getElementById("recommendationsList");
+          recList.innerHTML = "";
+          result.recommendations.forEach(rec => {
+            const li = document.createElement("li");
+            li.innerHTML = `<strong>•</strong> ${rec}`;
+            li.style.marginBottom = '8px';
+            recList.appendChild(li);
+          });
+
+          // Add to table
+          const tableBody = document.getElementById("historyTableBody");
+          const newRow = document.createElement("tr");
+          newRow.className = "latest-prediction";
+          
+          const now = new Date();
+          const timestamp = now.toLocaleString('id-ID');
+          
+          let probabilityClass = "";
+          if (probability >= 80) {
+            probabilityClass = "high-success";
+          } else if (probability >= 60) {
+            probabilityClass = "medium-success";
+          } else {
+            probabilityClass = "low-success";
+          }
+          
+          newRow.innerHTML = `
+            <td>${timestamp}</td>
+            <td>${avgGrade}</td>
+            <td>${studyHours}</td>
+            <td>${feedbackCount}</td>
+            <td><span class="probability-badge ${probabilityClass}">${probability}%</span></td>
+            <td>${result.recommendations.join(', ')}</td>
+          `;
+          
+          tableBody.insertBefore(newRow, tableBody.firstChild);
+
+          // Scroll to result
+          document.getElementById("predictionResult").scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+          // Remove highlight after 5 seconds
+          setTimeout(() => {
+            newRow.classList.remove('latest-prediction');
+          }, 5000);
+
+          // Reset form
+          document.getElementById("predictionForm").reset();
+          
+        } else {
+          alert("Prediction failed: " + result.error);
+        }
+      })
+      .catch(err => {
+        alert("Something went wrong. Please try again.");
+        console.error(err);
+      })
+      .finally(() => {
+        // Reset button state
+        btnText.style.display = 'inline';
+        loading.style.display = 'none';
+        btn.disabled = false;
+      });
+    });
+  </script>
+{% endblock %}

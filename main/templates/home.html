@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <style>
+    /* CSS untuk keseluruhan halaman */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      background-color:rgb(39, 46, 79);
+      color: white;
+      text-align: center;
+      padding: 100px 0;
+    }
+
+    .hero-section h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .hero-section p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+    }
+
+    .cta-btn {
+      background-color:rgb(135, 138, 148);
+      color: white;
+      padding: 15px 30px;
+      font-size: 1.1rem;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+
+    .cta-btn:hover {
+      background-color:rgb(43, 61, 116);
+    }
+
+    /* About Section */
+    .about-section {
+      padding: 50px 0;
+      background-color: white;
+      text-align: center;
+    }
+
+    .about-section h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    /* Use Cases Section */
+    .use-cases-section {
+      background-color: #f7f7f7;
+      padding: 50px 0;
+    }
+
+    .use-cases-section h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 0 20px;
+    }
+
+    .feature-item {
+      background-color: #ffffff;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      border-radius: 5px;
+      text-align: center;
+    }
+
+    .feature-item strong {
+      display: block;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    /* Target Users Section */
+    .target-users-section {
+      padding: 50px 0;
+      text-align: center;
+    }
+
+    .target-users-section h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .user-categories {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+    }
+
+    .user-category {
+      background-color: #ffffff;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      border-radius: 5px;
+      width: 250px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .user-category strong {
+      display: block;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    /* Features Section */
+    .features-section {
+      background-color: white;
+      padding: 50px 0;
+    }
+
+    .features-section h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .tech-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 0 20px;
+    }
+
+    .tech-item {
+      background-color: #ffffff;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      border-radius: 5px;
+      text-align: center;
+    }
+
+    .tech-item strong {
+      display: block;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+  </style>
+
+  <div class="hero-section">
+    <h1>We Are From Group 9</h1>
+    <p class="lead">Data Science Class 2</p>
+    <button class="cta-btn">Explore Us</button>
+  </div>
+  
+  <div class="about-section">
+    <h2>About Our Data Science Project</h2>
+    <p>A revolutionary project integrating machine learning techniques for predictive analysis. Providing transformational insights into the world of education through cutting-edge classification and regression models.</p>
+  </div>
+  
+  <div class="use-cases-section">
+    <h3>Innovative Use Cases</h3>
+    <div class="feature-grid">
+      <div class="feature-item">
+        <strong>Academic Performance Prediction</strong> – Predicting student graduation status based on academic scores and extracurricular activities.
+      </div>
+      <div class="feature-item">
+        <strong>Sentiment Intelligence</strong> – Real-time sentiment analysis of student feedback to optimize the curriculum.
+      </div>
+      <div class="feature-item">
+        <strong>Difficulty Classification</strong> – Automatically categorizing learning materials using adaptive algorithms.
+      </div>
+      <div class="feature-item">
+        <strong>Personalized Course Recommendation</strong> – AI-based system recommending courses tailored to student interests and capabilities.
+      </div>
+    </div>
+  </div>
+  
+  <div class="target-users-section">
+    <h3>Target Users</h3>
+    <div class="user-categories">
+      <div class="user-category">
+        <strong>Progressive Students</strong> – Optimize academic performance through data-driven insights.
+      </div>
+      <div class="user-category">
+        <strong>Educators</strong> – Innovators adopting technology for enhanced evaluation and learning analysis.
+      </div>
+      <div class="user-category">
+        <strong>Researchers</strong> – Focused on educational technology and computational pedagogy.
+      </div>
+      <div class="user-category">
+        <strong>Administrators</strong> – Utilizing big data analytics for strategic decision-making in education.
+      </div>
+    </div>
+  </div>
+  
+  <div class="features-section">
+    <h3>Main Features & Technologies</h3>
+    <div class="tech-features">
+      <div class="tech-item">
+        <strong>Real-time Dashboard</strong> – Visualize student performance and insights interactively.
+      </div>
+      <div class="tech-item">
+        <strong>ML Engine</strong> – Ensemble models (XGBoost, Random Forest) for accurate predictions.
+      </div>
+      <div class="tech-item">
+        <strong>Personalized Learning</strong> – Adaptive learning systems using AI for a customized educational experience.
+      </div>
+      <div class="tech-item">
+        <strong>NLP Engine</strong> – Advanced sentiment analysis for real-time feedback insights.
+      </div>
+    </div>
+  </div>  
+{% endblock %}

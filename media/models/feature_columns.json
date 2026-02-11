@@ -1,0 +1,23 @@
+[
+    {
+      "name": "avg_grade",
+      "label": "Average Grade (%)"
+    },
+    {
+      "name": "total_study_hours",
+      "label": "Total Study Hours"
+    },
+    {
+      "name": "age",
+      "label": "Age (years)"
+    },
+    {
+      "name": "gender_encoded",
+      "label": "Gender (0 = Male, 1 = Female)"
+    },
+    {
+      "name": "feedback_count",
+      "label": "Number of Feedbacks"
+    }
+  ]
+  
